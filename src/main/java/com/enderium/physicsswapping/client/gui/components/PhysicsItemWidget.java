@@ -17,7 +17,6 @@ import net.minecraft.data.AtlasIds;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.inventory.InventoryMenu;
 import org.joml.Matrix3x2fStack;
 
 import static com.enderium.physicsswapping.client.util.GuiUtils.gOutline;
@@ -37,7 +36,9 @@ public class PhysicsItemWidget extends AbstractWidget {
     }
 
     @Override
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+    *///?} elif >=26.1 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
      //?} else
     //protected void renderWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
@@ -67,11 +68,15 @@ public class PhysicsItemWidget extends AbstractWidget {
     }
 
     public void drawItem(GuiGraphicsExtractor graphics) {
-        //? if >=1.21.11 {
+
+        //? if >=26.4 {
+        /*TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS).getSprite(ITEM_TEXTURE);
+        graphics.blitSprite(net.minecraft.client.gui.GuiPipeline.TEXTURED, sprite, getX(), getY(), 16, 16);
+        *///?} elif >=1.21.11 {
         TextureAtlasSprite sprite = Minecraft.getInstance().getAtlasManager().getAtlasOrThrow(AtlasIds.ITEMS).getSprite(ITEM_TEXTURE);
         graphics.blitSprite(net.minecraft.client.renderer.RenderPipelines.GUI_TEXTURED, sprite, getX(), getY(), 16, 16);
         //?} else {
-        /*TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(InventoryMenu.BLOCK_ATLAS).apply(ITEM_TEXTURE);
+        /*TextureAtlasSprite sprite = Minecraft.getInstance().getTextureAtlas(net.minecraft.world.inventory.InventoryMenu.BLOCK_ATLAS).apply(ITEM_TEXTURE);
         graphics.blit(getX(), getY(), 0, 16, 16,sprite);
         *///?}
     }

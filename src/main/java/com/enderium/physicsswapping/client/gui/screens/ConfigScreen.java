@@ -79,7 +79,8 @@ public class ConfigScreen extends Screen {
             sectionWidget.setRectangle(leftTab.width(), leftTab.height(), leftTab.x(), leftTab.y());
             sectionWidget.init();
             sectionWidget.visitWidgets(this::addWidget);
-            addRenderableOnly(sectionWidget);
+//            addRenderableOnly(sectionWidget);
+            addRenderableWidget(sectionWidget);
 
 
         }

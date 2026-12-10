@@ -6,11 +6,15 @@ import com.enderium.physicsswapping.client.render.GuiRenderProcessor;
 import com.enderium.physicsswapping.client.render.RenderContext;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if >=26.4
+//import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.world.inventory.Slot;
+import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,8 +24,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 //import net.minecraft.world.item.ItemStack;
 
 
+//? if <26.4 {
 @Mixin(AbstractContainerScreen.class)
-public class AbstractContainerScreenMixin {
+public class ExtractSlotAnimationMixin {
 
 
 //? if fabric {
@@ -129,4 +134,56 @@ public class AbstractContainerScreenMixin {
 
 
 }
+//?} else {
+
+/*@Mixin(SlotWidget.class)
+public class ExtractSlotAnimationMixin {
+
+    @Shadow
+    @Final
+    private Slot slot;
+
+    @Shadow
+    @Final
+    protected Minecraft minecraft;
+
+    @Inject(method = "extractWidgetRenderState", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/Slot;isFake()Z"))
+    public void extractSlot(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+//        graphics.pose().pushMatrix();
+        physicsSwapping$extractSlotAnimation(slot);
+
+    }
+
+    @Inject(method = "extractWidgetRenderState", at = @At("RETURN"))
+    private void clear(GuiGraphicsExtractor graphics, CallbackInfo ci) {
+        RenderContext.clearValues();
+//        graphics.pose().popMatrix();
+
+    }
+
+
+    @Unique
+    private void physicsSwapping$extractSlotAnimation(Slot slot) {
+        if (slot.getItem().isEmpty())return;
+        if (minecraft.gui.screen() instanceof CreativeModeInventoryScreen cScreen){
+            if (cScreen.isInventoryOpen()){
+                GuiRenderProcessor.extractItemInSlot(slot.getContainerSlot(), slot.getItem());
+            }
+            else {
+                LocalPlayer player = Minecraft.getInstance().player;
+                if (slot.container!= player.getInventory())return;
+                int index = SavedInventory.findIndexPlayerInventory(slot);
+                if (index==-1)return;
+                GuiRenderProcessor.extractItemInSlot(index, slot.getItem());
+            }
+            return;
+        }
+        GuiRenderProcessor.extractItemInSlot(slot.index, slot.getItem());
+    }
+
+}
+*///?}
+
+
+
 //~ !gui_graphics

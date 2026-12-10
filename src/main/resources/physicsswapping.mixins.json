@@ -7,11 +7,12 @@
   ],
   "client": [
     "client.WidgetAccessor",
-    "client.AbstractContainerScreenMixin",
+    "client.ExtractSlotAnimationMixin",
     "client.GuiGraphicsExtractorMixin",
     "client.MultiPlayerGameModeMixin",
     "client.ClientPacketListenerMixin",
-    "client.CreativeModeInventoryScreenMixin"
+    "client.CreativeModeInventoryScreenMixin",
+    "client.SlotGroupMixin"
 
   ],
   "injectors": {

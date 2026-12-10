@@ -129,11 +129,18 @@ public class ConfigSectionWidget extends AbstractWidget implements ContainerEven
 
             BooleanConsumer buttonEnabler = (boolean b) -> {
                 saveButton.active = b;
-                saveButton.visible = b;
                 cancelButton.active = b;
-                cancelButton.visible = b;
                 closeButton.active = !b;
+
+                //? if <26.4 {
+                saveButton.visible = b;
+                cancelButton.visible = b;
                 closeButton.visible = !b;
+                //?} else {
+                /*saveButton.setVisible(b);
+                cancelButton.setVisible(b);
+                closeButton.setVisible(!b);
+                *///?}
             };
 
             buttonEnabler.accept(false);
@@ -265,7 +272,9 @@ public class ConfigSectionWidget extends AbstractWidget implements ContainerEven
         onChanged.fire(dataChecker.isDirty());
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+    *///?} elif >=26.1 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
      //?} else
     //protected void renderWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
@@ -289,13 +298,19 @@ public class ConfigSectionWidget extends AbstractWidget implements ContainerEven
 
         Font font = minecraft.font;
         gCenteredText(graphics, font, getMessage(), tabHeader.centerX(), tabHeader.centerY() - (font.lineHeight >> 1), -1);
-        //? if >=26.1 {
+
+        //? if >=26.4 {
+        /*children.forEach(configEntry -> configEntry.extractRenderState(graphics));
+        *///?} elif >=26.1 {
         children.forEach(configEntry -> configEntry.extractRenderState(graphics, mouseX, mouseY, a));
         //?} else
         //children.forEach(configEntry -> configEntry.render(graphics, mouseX, mouseY, a));
 
         gEnableScissor(graphics,tabContent.x(), tabContent.y() + 1, tabContent.right(), tabContent.bottom());
-        //? if >=26.1 {
+
+        //? if >=26.4 {
+        /*values.forEach(configEntry -> configEntry.extractRenderState(graphics));
+        *///?} elif >=26.1 {
         values.forEach(configEntry -> configEntry.extractRenderState(graphics, mouseX, mouseY, a));
         //?} else
         //values.forEach(configEntry -> configEntry.render(graphics, mouseX, mouseY, a));

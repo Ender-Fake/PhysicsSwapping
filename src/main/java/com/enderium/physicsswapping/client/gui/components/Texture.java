@@ -1,8 +1,8 @@
 package com.enderium.physicsswapping.client.gui.components;
 
 //~ gui_graphics
+import com.mojang.blaze3d.platform.NativeImage;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 
 public interface Texture extends AutoCloseable {
 
@@ -32,7 +32,9 @@ public interface Texture extends AutoCloseable {
 
     void upload();
 
-    DynamicTexture texture();
+    NativeImage image();
+
+    void image(NativeImage image);
 
     String label();
 

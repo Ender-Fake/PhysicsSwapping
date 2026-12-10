@@ -6,6 +6,8 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+
+//~ if >=26.4 'DynamicTexture' -> 'TextureResources' {
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import org.joml.Matrix3x2f;
@@ -13,16 +15,20 @@ import org.joml.Matrix4f;
 import org.joml.Vector2f;
 
 public class TextureImpl implements Texture {
+    //? if >=26.4
+    //private NativeImage image;
     private final DynamicTexture texture;
     private final String label;
 
     public TextureImpl(DynamicTexture texture, String label) {
         this.texture = texture;
-        this.label = label /*? if >=1.21.11 {*/!=null ? label : texture.getTexture().getLabel()/*?}*/;
+        this.label = label /*? if >=1.21.11 {*/!=null ? label : texture./*~ if >=26.4 'getTexture' -> 'texture' {*/getTexture/*~}*/().getLabel()/*?}*/;
     }
 
     public TextureImpl(String label, int width, int height, boolean zero) {
-        //? if >=1.21.11 {
+        //? if >=26.4 {
+        /*this(DynamicTexture.from2dImage(() -> label, image = new NativeImage(width, height, zero)), label);
+        *///?} elif >=1.21.11 {
         this(new DynamicTexture(label, width, height, zero), label);
         //?} else
         //this(new DynamicTexture(width, height, zero), label);
@@ -31,59 +37,76 @@ public class TextureImpl implements Texture {
 
     @Override
     public void blit(GuiGraphicsExtractor graphics, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1) {
-
         //? if <1.21.11 {
         /*blit(graphics, texture, x0, y0, x1, y1, u0, u1, v0, v1);
         *///?} elif <26.1 {
         /*blit(graphics,texture.getTextureView(), texture.getSampler(), x0, y0, x1, y1, u0, u1, v0, v1);
-        *///?} else
+        *///?} elif <26.4 {
         graphics.blit(texture.getTextureView(), texture.getSampler(), x0, y0, x1, y1, u0, u1, v0, v1);
+        //?} else
+        //graphics.blit(texture.textureView(), texture.sampler(), x0, y0, x1, y1, u0, u1, v0, v1);
     }
+//~}
 
     @Override
     public void setPixel(int x, int y, int color) {
-        setPixel(texture.getPixels(), x, y, color);
+        setPixel(image(), x, y, color);
     }
 
     @Override
     public int getPixel(int x, int y) {
-        return getPixel(texture.getPixels(), x, y);
+        return getPixel(image(), x, y);
     }
 
     @Override
     public void drawLine(int x1, int y1, int x2, int y2, int color) {
-        drawLine(texture.getPixels(), x1, y1, x2, y2, color);
+        drawLine(image(), x1, y1, x2, y2, color);
     }
 
     @Override
     public void fillRect(int xs, int ys, int width, int height, int pixel) {
-        texture.getPixels().fillRect(xs, ys, width, height, pixel);
+        image().fillRect(xs, ys, width, height, pixel);
     }
 
     @Override
     public void copyRect(int startX, int startY, int offsetX, int offsetY, int sizeX, int sizeY, boolean swapX, boolean swapY) {
-        texture.getPixels().copyRect(startX, startY, offsetX, offsetY, sizeX, sizeY, swapX, swapY);
+        image().copyRect(startX, startY, offsetX, offsetY, sizeX, sizeY, swapX, swapY);
     }
 
     @Override
     public void copyRect(Texture texture, int startX, int startY, int offsetX, int offsetY, int sizeX, int sizeY, boolean swapX, boolean swapY) {
-        this.texture.getPixels().copyRect(texture.texture().getPixels(), startX, startY, offsetX, offsetY, sizeX, sizeY, swapX, swapY);
+
+        image().copyRect(texture.image(), startX, startY, offsetX, offsetY, sizeX, sizeY, swapX, swapY);
     }
 
     @Override
     public void clear(int color) {
-        texture.getPixels().fillRect(0, 0, width(), height(), color);
+        image().fillRect(0, 0, width(), height(), color);
 
     }
 
     @Override
     public void upload() {
+        //? if >=26.4 {
+        /*image.writeToGpuTexture(RenderSystem.getDevice().createCommandEncoder(),texture.texture());
+        *///?} else
         texture.upload();
     }
 
     @Override
-    public DynamicTexture texture() {
-        return texture;
+    public NativeImage image() {
+        //? if <26.4 {
+        return texture.getPixels();
+        //?} else
+        //return image;
+    }
+
+    @Override
+    public void image(NativeImage image) {
+        //? if <26.4 {
+        texture.setPixels(image);
+        //?} else
+        //this.image=image;
     }
 
     @Override
@@ -93,12 +116,12 @@ public class TextureImpl implements Texture {
 
     @Override
     public int width() {
-        return texture.getPixels().getWidth();
+        return image().getWidth();
     }
 
     @Override
     public int height() {
-        return texture.getPixels().getHeight();
+        return image().getHeight();
     }
 
 

@@ -4,6 +4,8 @@ package com.enderium.physicsswapping.mixin.client;
 
 
 import com.enderium.physicsswapping.client.SwapUtils;
+//? if >=26.4
+//import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.Slot;
@@ -18,6 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CreativeModeInventoryScreenMixin {
 
 
+    //? if <26.4 {
     @Inject(method = "slotClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;broadcastChanges()V"))
     public void swapFromPickerBefore(Slot slot, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci){
         if (containerInput == ContainerInput.SWAP) SwapUtils.resetSwapCreativeSlot();
@@ -39,6 +42,31 @@ public class CreativeModeInventoryScreenMixin {
         SwapUtils.creativeCheckEquals(false);
 
     }
+    //?} else {
+
+    /*@Inject(method = "slotClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;broadcastChanges()V"))
+    public void swapFromPickerBefore(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci){
+        if (containerInput == ContainerInput.SWAP) SwapUtils.resetSwapCreativeSlot();
+    }
+
+    @Inject(method = "slotClicked", at = @At(shift = At.Shift.AFTER, value = "INVOKE", target = "Lnet/minecraft/world/inventory/InventoryMenu;broadcastChanges()V"))
+    public void swapFromPickerAfter(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci){
+        if (containerInput == ContainerInput.SWAP) SwapUtils.onSetLastSwapCreativeSlot();
+    }
+
+    @Inject(method = "slotClicked", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AbstractContainerMenu;getQuickcraftHeader(I)I"))
+    public void swapFixBefore(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci){
+        SwapUtils.creativeCheckEquals(true);
+    }
+
+
+    @Inject(method = "slotClicked", at = @At(value = "JUMP", opcode = Opcodes.GOTO, ordinal = 1), slice = @Slice(from = @At(value = "INVOKE", target = "Lnet/minecraft/world/inventory/AbstractContainerMenu;getQuickcraftHeader(I)I")))
+    public void swapFixAfter(SlotWidget slotWidget, int slotId, int buttonNum, ContainerInput containerInput, CallbackInfo ci){
+        SwapUtils.creativeCheckEquals(false);
+
+    }
+    *///?}
+
 
 }
 

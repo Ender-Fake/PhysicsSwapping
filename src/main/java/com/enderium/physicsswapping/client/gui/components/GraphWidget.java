@@ -32,7 +32,9 @@ public class GraphWidget extends AbstractWidget implements DefaultLayout {
     }
 
     @Override
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+    *///?} elif >=26.1 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
     //?} else
     //protected void renderWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {

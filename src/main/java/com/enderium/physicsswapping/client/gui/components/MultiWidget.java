@@ -16,14 +16,19 @@ public abstract class MultiWidget extends AbstractWidget implements DefaultLayou
     }
 
     @Override
-    /*//? if >=26.4 {
-    //protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {*/
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*protected void extractWidgetRenderState(GuiGraphicsExtractor graphics) {
+        widgetRender(GuiRenderer.from(graphics),graphics.mouseX(),graphics.mouseY());
+
+    }
+    *///?} else {
+    //?if >=26.1 {
     protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
     //?} else
     //protected void renderWidget(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
         widgetRender(GuiRenderer.from(graphics),mouseX,mouseY);
     }
+    //?}
 
     @Override
     protected void updateWidgetNarration(NarrationElementOutput output) {

@@ -55,7 +55,7 @@ public class CheckBoxWidget extends MultiWidget {
 
         int wRD = this.width - 40;
 
-        boolean orFocused = isHoveredOrFocused();
+        boolean orFocused = isHovered()||isFocused();
 
         boolean valueHover = isOver(mouseX, mouseY, x + 10, yC - (hC >> 1), this.width - 20, hC);
         boolean resetHover = isOver(mouseX, mouseY, x + wC - 5, getY() + height - 10, 10, 10);

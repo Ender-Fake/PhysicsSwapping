@@ -111,7 +111,8 @@ public class GuiRenderProcessor {
 
 
             float upper =  (Math.max(abs, 0.6f)-0.6f)*1.6666666f;
-            float mid = (Mth.clamp(abs,0.3f, 0.6f)-0.3f)*2.5f  - upper;
+            float mid = (com.enderium.physicsswapping.util.Mth.clamp(abs,0.3f, 0.6f)-0.3f)*2.5f  - upper;
+
 
             float squshScaleX=animation.squashStretchX()*vScale;
             float squshScaleY=animation.squashStretchY()*vScale;
@@ -155,6 +156,10 @@ public class GuiRenderProcessor {
         if (animation != null) {
             RenderContext.set(animation);
         }
+    }
+
+    public static boolean containSlot(int slot){
+        return slotsProcess.containsKey(slot);
     }
 
     public static ItemAnimation getAnimation(ItemStack stack) {
